@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شبكة الاسطورة - عيد مبارك</title>
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- زينة العيد (بدون بالونات) -->
+  <div class="eid-decorations"></div>
+  
+  <!-- الصورة الطويلة في الأعلى والوسط -->
+  <div class="eid-top-banner">
+    <img src="imags/f3.png" alt="عيد مبارك" onerror="this.style.display='none'">
+  </div>
+
+  <style>
+    :root {
+      --eid-gold: #FFD700;
+      --eid-pink: #FFB6C1;
+      --eid-purple: #D8BFD8;
+      --eid-peach: #FFDAB9;
+      --eid-mint: #98FB98;
+      --eid-sky: #87CEEB;
+      --eid-lavender: #E6E6FA;
+      --eid-coral: #FFA07A;
+      --eid-rose: #FF69B4;
+      --eid-chocolate: #8B4513;
+    }
+
+    /* الوضع الليلي */
+    .dark-mode {
+      --logo-color: var(--eid-gold);
+      --main-color: var(--eid-purple);
+      --label-color: var(--eid-lavender);
+      --typing_after-color: var(--eid-gold);
+      --loginbtn-color: var(--eid-rose);
+      --tabs-color: var(--eid-gold);
+      --crwon-color: var(--eid-gold);
+      --page-color: var(--eid-lavender);
+      --crimson-color: var(--eid-rose);
+      --coral-color: var(--eid-coral);
+      --switch-color: var(--eid-rose);
+      --border-color: var(--eid-gold);
+      --primary-color: var(--eid-lavender);
+      background: linear-gradient(135deg, #2C1A4D 0%, #4A2C6D 100%) !important;
+    }
+
+    body {
+      background: linear-gradient(135deg, #c43e2c 0%, #f9a825 50%, #fdd835 100%) !important;
+      min-height: 100vh;
+      font-family: 'Amiri', serif;
+      position: relative;
+      margin: 0;
+      padding: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(249, 168, 37, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(196, 62, 44, 0.1) 0%, transparent 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* الصورة الطويلة في الأعلى والمنتصف */
+    .eid-top-banner {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1200px;
+      z-index: 100;
+      text-align: center;
+      pointer-events: none;
+      
+    }
+
+    .eid-top-banner img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 250px; /* تحكمي في الارتفاع حسب صورتك */
+      object-fit: contain;
+      object-position: top center;
+      opacity: 0.7;
+      filter: 
+        drop-shadow(0 5px 20px rgba(249, 168, 37, 0.5))
+        brightness(1.1);
+      /* border-bottom: 3px solid rgba(249, 168, 37, 0.5);
+      border-radius: 0 0 30px 30px; */
+      transition: all 0.3s ease;
+      animation: flicker 0.1s infinite alternate;
+    }
+
+    .eid-top-banner img:hover {
+      opacity: 1;
+      max-height: 270px;
+      filter: drop-shadow(0 8px 25px rgba(249, 168, 37, 0.8));
+    }
+    @keyframes flicker {
+  0% {
+    opacity: 1;
+    filter: drop-shadow(0 0 30px rgba(249, 168, 37, 1)) brightness(1.5);
+  }
+  25% {
+    opacity: 1.3;
+    filter: drop-shadow(0 0 5px rgba(249, 168, 37, 0.2)) brightness(1.8);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 40px rgba(249, 168, 37, 1)) brightness(1.6);
+  }
+  75% {
+    opacity: 2.2;
+    filter: drop-shadow(0 0 3px rgba(249, 168, 37, 0.1)) brightness(1.7);
+  }
+  100% {
+    opacity: 1.9;
+    filter: drop-shadow(0 0 25px rgba(249, 168, 37, 0.8)) brightness(1.3);
+  }
+}
+
+    @keyframes bannerFloat {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-5px);
+      }
+    }
+
+    /* تنسيق إشعار صلي على النبي */
+    .prophet-notification {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(82, 79, 79, 0.164);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .notification-content {
+      background: linear-gradient(135deg, #c43e2c 0%, #f9a825 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      width: 80%;
+      max-width: 280px;
+      box-shadow: 0 8px 25px rgba(249, 168, 37, 0.5);
+      border: 2px solid #f9a825;
+      animation: slideUp 0.6s ease;
+      font-family: 'Amiri', serif;
+    }
+
+    .notification-content h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #fff8e1;
+      text-shadow: 0 0 8px rgba(255, 248, 225, 0.5);
+    }
+
+    .notification-content p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #e1f5fe;
+    }
+
+    .notification-content button {
+      background: linear-gradient(to right, #c43e2c, #f9a825);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Amiri', serif;
+      box-shadow: 0 4px 12px rgba(249, 168, 37, 0.4);
+    }
+
+    .notification-content button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(249, 168, 37, 0.6);
+      background: linear-gradient(to right, #f9a825, #c43e2c);
+    }
+
+    /* زينة العيد في الخلفية */
+    .eid-decorations {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* أنيميشن عام */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translate(-50%, -70%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    /* البطاقة الشفافة العيدية */
+    .eid-card {
+      background: rgba(255, 255, 255, 0.1) !important;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-top: 3px solid #f9a825 !important;
+      border-bottom: 3px solid #c43e2c !important;
+      box-shadow: 0 20px 50px rgba(196, 62, 44, 0.3) !important;
+    }
+
+    /* تنسيق الأزرار الثلاثة */
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding: 0 10px;
+    }
+
+    .tab_three {
+      flex: 1;
+      text-align: center;
+      padding: 15px 5px;
+      background: rgba(196, 62, 44, 0.15);
+      backdrop-filter: blur(5px);
+      border-radius: 15px;
+      border: 2px solid rgba(249, 168, 37, 0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100px;
+      max-width: 100px;
+    }
+
+    .tab_three:hover {
+      background: rgba(196, 62, 44, 0.25);
+      border-color: #f9a825;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(249, 168, 37, 0.3);
+    }
+
+    .tab_three img {
+      width: 45px !important;
+      height: 45px !important;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #f9a825;
+      margin-bottom: 8px;
+    }
+
+    .tab_three a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tab_three h6 {
+      font-family: 'Amiri', serif;
+      font-size: 0.9rem;
+      color: #fff8e1;
+      margin: 0;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .tab_three span {
+      font-size: 2.5rem;
+      color: #f9a825;
+      margin-bottom: 8px;
+    }
+
+    /* تنسيقات الحقول */
+    .eid-input {
+      background: rgba(255, 255, 255, 0.15) !important;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: inset 8px 4px 7px rgba(0, 0, 0, 0.1), inset -8px -8px 8px rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .eid-user {
+      background: transparent !important;
+      color: #fff8e1 !important;
+    }
+
+    .eid-user::placeholder {
+      color: rgba(255, 248, 225, 0.7) !important;
+    }
+
+    .eid-select {
+      background: rgba(255, 255, 255, 0.15) !important;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(249, 168, 37, 0.5) !important;
+      color: #fff8e1 !important;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .eid-select option {
+      background: #c43e2c;
+      color: #fff8e1;
+    }
+
+    .eid-btn {
+      background: linear-gradient(135deg, rgba(196, 62, 44, 0.8) 0%, rgba(249, 168, 37, 0.8) 100%) !important;
+      color: white !important;
+      border: none !important;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4) !important;
+      transition: all 0.3s ease !important;
+      backdrop-filter: blur(5px);
+    }
+
+    .eid-btn:hover {
+      background: linear-gradient(135deg, rgba(249, 168, 37, 0.8) 0%, rgba(196, 62, 44, 0.8) 100%) !important;
+      transform: translateY(-3px) !important;
+      box-shadow: 0 10px 25px rgba(249, 168, 37, 0.6) !important;
+    }
+
+    /* تنسيق الصورة الرئيسية */
+    .ad-banner {
+      width: 100%;
+      text-align: center;
+      margin: 0 auto;
+      padding: 0 !important;
+      overflow: hidden;
+      border-radius: 15px 15px 0 0;
+    }
+
+    #adImage {
+      width: 100% !important;
+      height: 220px !important;
+      max-width: 100% !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      border-radius: 15px 15px 0 0 !important;
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: block;
+      border-bottom: 3px solid #f9a825 !important;
+    }
+
+    #fallbackIcon {
+      display: none;
+      width: 100px;
+      height: 100px;
+      color: #f9a825;
+      margin: 20px auto;
+    }
+
+    /* تأثيرات الكتابة */
+    .eid-typing {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1;
+      margin: 80px 0 20px 0; /* هامش علوي عشان الصورة ما تغطي النص */
+    }
+
+    .eid-typing h2 {
+      position: relative;
+      font-size: 2rem;
+      color: transparent;
+      -webkit-text-stroke: 0.7px #f9a825;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .eid-typing h2::before {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 100%;
+      color: #fff8e1;
+      -webkit-text-stroke: 0vw #383d52;
+      border-right: 2px solid #f9a825;
+      overflow: hidden;
+      animation: eidAnimate 4s linear infinite;
+    }
+
+    @keyframes eidAnimate {
+      0%, 10%, 100% { width: 0; }
+      70%, 90% { width: 100%; }
+    }
+
+    /* حاوية النص المتحرك */
+    .text-container {
+      background: rgba(196, 62, 44, 0.2);
+      border-radius: 15px;
+      padding: 15px;
+      border: 1px solid rgba(249, 168, 37, 0.3);
+      box-shadow: 0 0 20px rgba(249, 168, 37, 0.2);
+      margin: 15px 0;
+      backdrop-filter: blur(5px);
+    }
+
+    #changing-text {
+      font-family: 'Amiri', serif;
+      transition: all 0.5s ease-in-out;
+      color: #f9a825;
+      text-shadow: 0 0 10px rgba(249, 168, 37, 0.5);
+      font-size: 1.1rem;
+      margin: 0;
+      text-align: center;
+    }
+
+    /* تبييض أيقونة الهاتف */
+    .tabs .tab_three a[href*="tel"] span,
+    .tabs .tab_three a[href*="tel"] span strong,
+    .tab_three:has(a[href*="tel"]) span,
+    .tab_three:has(a[href*="tel"]) span strong {
+      color: white !important;
+      -webkit-text-fill-color: white !important;
+      background: transparent !important;
+      border: none !important;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5) !important;
+    }
+
+    .tabs div span,
+    .tab_three span {
+      color: white !important;
+      -webkit-text-fill-color: white !important;
+    }
+
+    :root, .dark-mode, body {
+      --tabs-color: white !important;
+    }
+
+    /* تنسيق للشاشات الصغيرة */
+    @media screen and (max-width: 768px) {
+      .eid-top-banner img {
+        max-height: 150px;
+        opacity: 0.6;
+      }
+      
+      .eid-typing {
+        margin: 60px 0 15px 0;
+      }
+      
+      .eid-typing h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .eid-top-banner img {
+        max-height: 100px;
+      }
+      
+      .eid-typing {
+        margin: 50px 0 10px 0;
+      }
+    }
+  </style>
+</head>
+
+<body onLoad="checkCookie()">
+  <!-- $(if chap-id) -->
+  <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+    <input type="hidden" name="username" />
+    <input type="hidden" name="password" />
+    <input type="hidden" name="dst" value="$(link-orig)" />
+    <input type="hidden" name="popup" value="true" />
+  </form>
+  <!-- $(endif) -->
+
+  <div class="title">
+    <div class="eid-typing">
+      <div class="decorations-title"></div>
+      <h2 data-text="عيد مبارك...">عيد مبارك...</h2>
+    </div>
+  </div>
+
+  <div class="container_login" id="home">
+    <div class="card_login eid-card">
+      <div class="logo">
+        <div class="ad-banner">
+          <img id="adImage" alt="شبكة الأسطورة - عيد مبارك">
+          <svg id="fallbackIcon" class="svg-icon" viewBox="0 0 24 24" fill="currentColor"
+            xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="20" r="1.5" fill="currentColor" />
+            <path d="M9.17 17.17a4 4 0 0 1 5.66 0l1.41-1.41a6 6 0 0 0-8.48 0l1.41 1.41z" fill="currentColor" />
+            <path d="M6.34 14.34a8.5 8.5 0 0 1 11.32 0l1.41-1.41a10.5 10.5 0 0 0-14.14 0l1.41 1.41z" fill="currentColor" />
+            <path d="M3.51 11.51a13 13 0 0 1 16.98 0l1.41-1.41a15 15 0 0 0-19.8 0l1.41 1.41z" fill="currentColor" />
+            <path d="M0.69 8.69a17.5 17.5 0 0 1 22.62 0l1.41-1.41a19.5 19.5 0 0 0-25.44 0l1.41 1.41z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <script>
+          const img = document.getElementById("adImage");
+          const svg = document.getElementById("fallbackIcon");
+          const now = new Date();
+          const hour = now.getHours();
+          let basePath = (hour >= 18 || hour < 6) ? 'imags/0' : 'imags/5';
+
+          function tryImage(path, onSuccess, onFail) {
+            const testImg = new Image();
+            testImg.onload = onSuccess;
+            testImg.onerror = onFail;
+            testImg.src = path;
+          }
+
+          tryImage(basePath + '.png',
+            () => {
+              img.src = basePath + '.png';
+              img.style.display = "block";
+              svg.style.display = "none";
+            },
+            () => {
+              tryImage(basePath + '.jpg',
+                () => {
+                  img.src = basePath + '.jpg';
+                  img.style.display = "block";
+                  svg.style.display = "none";
+                },
+                () => {
+                  img.style.display = "none";
+                  svg.style.display = "block";
+                }
+              );
+            }
+          );
+        </script>
+      </div>
+
+      <div class="text-container">
+        <h4 id="changing-text" class="froz">
+          🎉 عيد مبارك وكل عام وأنتم بخير 🎉
+        </h4>
+      </div>
+
+      <script>
+        const texts = [
+          "🎉 عيد مبارك وكل عام وأنتم بخير 🎉",
+          "🕋 تقبل الله منا ومنكم صالح الأعمال 🕋",
+          "🎊 كل عام وأنتم إلى الله أقرب 🎊",
+          "🎈 عيد سعيد وعمر مديد 🎈",
+          "✨ جعله الله عيد خير وبركة عليكم ✨"
+        ];
+        let index = 0;
+        const element = document.getElementById("changing-text");
+
+        if (element) {
+          setInterval(() => {
+            element.style.opacity = 0;
+            setTimeout(() => {
+              index = (index + 1) % texts.length;
+              element.textContent = texts[index];
+              element.style.opacity = 1;
+              const colors = ['#f9a825', '#fff8e1', '#c43e2c', '#fdd835'];
+              element.style.color = colors[Math.floor(Math.random() * colors.length)];
+            }, 500);
+          }, 3000);
+        }
+      </script>
+
+      <!-- حماية نهائية لحقل الإدخال -->
+      <script>
+        (function() {
+          window.addEventListener('load', function() {
+            const unameInput = document.getElementById('uname');
+            if (!unameInput) return;
+
+            unameInput.disabled = false;
+            unameInput.removeAttribute('disabled');
+
+            const observer = new MutationObserver(function(mutations) {
+              mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'disabled') {
+                  unameInput.removeAttribute('disabled');
+                }
+              });
+            });
+
+            observer.observe(unameInput, { attributes: true });
+
+            setInterval(function() {
+              if (unameInput.disabled) {
+                unameInput.disabled = false;
+                unameInput.removeAttribute('disabled');
+              }
+            }, 500);
+
+            unameInput.readOnly = false;
+            unameInput.style.pointerEvents = 'auto';
+          });
+        })();
+      </script>
+
+      <br>
+
+      <select id="speed" name="speed" class="speed1 eid-select">
+        <option value="55987b0d-ca6d-464f-93c8-gamal" selected> 🎈 سرعة مفتوحة للكرت ⚡</option>
+        <option value="55987b0d-ca6d-464f-93c8-db9ac4a08222">✨ سرعة عالية🚀</option>
+        <option value="55987b0d-ca6d-464f-93c8-db9ac4a08000">🎊 سرعة متوسطة💫</option>
+        <option value="204ccc8c8c44-azd">🎉 سرعة عادية 💲</option>
+        <option value="204123ab-55-sa">🎈 سرعة بطيئة 🐢</option>
+      </select>
+
+      <form name="login" id="form_login" class="formcard" action="$(link-login-only)" method="post" $(if chap-id)
+        onSubmit="return doLogin()" $(endif)>
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true">
+        <div class="fields">
+          <div class="username eid-input">
+            <svg class="svg-icon" viewBox="0 0 20 20" style="fill: #f9a825;">
+              <path
+                d="M17.308,7.564h-1.993c0-2.929-2.385-5.314-5.314-5.314S4.686,4.635,4.686,7.564H2.693c-0.244,0-0.443,0.2-0.443,0.443v9.3c0,0.243,0.199,0.442,0.443,0.442h14.615c0.243,0,0.442-0.199,0.442-0.442v-9.3C17.75,7.764,17.551,7.564,17.308,7.564 M10,3.136c2.442,0,4.43,1.986,4.43,4.428H5.571C5.571,5.122,7.558,3.136,10,3.136 M16.865,16.864H3.136V8.45h13.729V16.864z M10,10.664c-0.854,0-1.55,0.696-1.55,1.551c0,0.699,0.467,1.292,1.107,1.485v0.95c0,0.243,0.2,0.442,0.443,0.442s0.443-0.199,0.443-0.442V13.7c0.64-0.193,1.106-0.786,1.106-1.485C11.55,11.36,10.854,10.664,10,10.664 M10,12.878c-0.366,0-0.664-0.298-0.664-0.663c0-0.366,0.298-0.665,0.664-0.665c0.365,0,0.664,0.299,0.664,0.665C10.664,12.58,10.365,12.878,10,12.878">
+              </path>
+            </svg>
+            <input type="tel" maxlength="12" class="user eid-user" name="username" id="uname" placeholder="🎈 ...رقم الكرت هنا"
+              required autofocus />
+          </div>
+          <input type="checkbox" id="remember" class="remember eid-checkbox" name="checkbox" checked value="$(username)" />
+        </div>
+
+        <button class="btn eid-btn" type="submit" onclick="return rememberUser();">
+          <span><strong>🎉</strong> دخــول <strong>🎊</strong></span>
+        </button>
+      </form>
+
+      <div class="tabs">
+        <div class="tab_three tab eid-tab">
+          <a href="tel:+967774770033">
+            <span style="display: flex; justify-content: center; align-items: center;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="white"/>
+              </svg>
+            </span>
+            <h6>اتصل بنا</h6>
+          </a>
+        </div>
+
+        <!-- $(if trial == 'yes') -->
+        <div class="tab_three tab eid-tab">
+          <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">
+            <img src="imags/WhatsApp.png" alt="واتساب">
+            <h6>واتساب مجاني</h6>
+          </a>
+        </div>
+        <!-- $(endif) -->
+
+        <div class="tab_three tab eid-tab">
+          <a href="legend.html">
+            <img src="imags/y1.png" alt="يوتيوب">
+            <h6>يوتيوب</h6>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الأخطاء المخصصة -->
+  <div class="backdrop" id="errorBackdrop" style="display: none;">
+    <div class="errors eid-error" id="errors">
+      <h3>🎈 خطأ في الكرت</h3>
+      <p id="errorMessage">رقم الكرت الذي أدخلته غير صحيح. يرجى التأكد والمحاولة مرة أخرى.</p>
+      <span onclick="document.getElementById('errorBackdrop').style.display='none'">موافق</span>
+    </div>
+  </div>
+
+  &nbsp;$(if error)
+  <script type="text/javascript">
+    var error = "$(error)";
+    if (error) {
+      var errorMessage = "";
+      if (error == "simultaneous session limit reached") {
+        errorMessage = "المعذرة ، هذا الحساب مستخدم حالياً في جهاز آخر.";
+      }
+      else if (error == "invalid password") {
+        errorMessage = "كلمة المرور خطأ اتصل بإدارة الشبكة.";
+      }
+      else if (error == "transfer limit reached") {
+        errorMessage = "انتهى رصيدك الرجاء ادخال كرت جديد عزيزي المشترك.";
+      }
+      else if (error == "uptime limit reached") {
+        errorMessage = "عذراً لقد انتهى الوقت المتاح لك.";
+      }
+      else if (error == "invalid username or password") {
+        errorMessage = "تأكد من كتابة كلمة المرور بشكل صحيح.";
+      }
+      else if (error.search("traffic limit") != -1) {
+        errorMessage = "لقد انتهى رصيد تحميل هذا الحساب.";
+      }
+      else if (error == "no valid profile found") {
+        errorMessage = "لقد انتهت صلاحية هذا الحساب.";
+      }
+      else if (error.search("uptime limit") != -1) {
+        errorMessage = "أنتهى الوقت المتاح لك 🫡.";
+      }
+      else if (error.search("not found") != -1) {
+        errorMessage = "رقم الكرت الذي ادخلته غير صحيح عزيزي المشترك";
+      }
+      else if (error == "invalid Calling-Station-Id") {
+        errorMessage = "هذا الحساب مقترن بجهاز آخر، لمزيد من المعلومات يرجى الاتصال بخدمة العملاء779202018";
+      }
+      else {
+        errorMessage = error;
+      }
+
+      document.getElementById('errorMessage').textContent = errorMessage;
+      document.getElementById('errorBackdrop').style.display = 'flex';
+    }
+  </script>
+  <!-- $(else) $(endif) -->
+
+  <!-- نافذة التحقق المؤقتة -->
+  <div id="tempNotification" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #c43e2c, #f9a825); color: white; padding: 12px 30px; border-radius: 50px; font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: bold; text-align: center; border: 2px solid #f9a825; box-shadow: 0 5px 20px rgba(249, 168, 37, 0.5); z-index: 10000; min-width: 250px; max-width: 350px; direction: rtl;"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/showError.js"></script>
+  <script src="js/exitCookie.js"></script>
+  <script src="md5.js"></script>
+  <script src="js/log.js"></script>
+
+  <!-- الكود الرئيسي للتحقق من الكرت -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const unameInput = document.getElementById("uname");
+      const loginForm = document.getElementById("form_login");
+      const tempNotification = document.getElementById("tempNotification");
+      const errorBackdrop = document.getElementById("errorBackdrop");
+
+      // إضافة تنسيق الحركة للنافذة
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes slideDown {
+          from { opacity: 0; transform: translate(-50%, -70%); }
+          to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+      `;
+      document.head.appendChild(style);
+
+      // استرجاع الاسم المحفوظ
+      const savedUser = localStorage.getItem("saved_username");
+      if (savedUser) {
+        unameInput.value = savedUser;
+      }
+
+      let notificationTimeout;
+
+      unameInput.addEventListener("input", function() {
+        const username = this.value.replace(/\D/g, '');
+
+        if (username.length === 11) {
+          rememberUser();
+
+          if (errorBackdrop) {
+            errorBackdrop.style.display = 'none';
+          }
+
+          const prefix = username.substring(0, 2);
+          let isValidCard = false;
+          let message = '';
+
+          if (prefix === '10') {
+            isValidCard = true;
+            message = '🎈 جاري التحقق من الكرت فئة 100 ريال';
+          } else if (prefix === '20') {
+            isValidCard = true;
+            message = '🎊 جاري التحقق من الكرت فئة 200 ريال';
+          } else if (prefix === '30') {
+            isValidCard = true;
+            message = '🎉 جاري التحقق من الكرت فئة 300 ريال';
+          } else if (prefix === '50') {
+            isValidCard = true;
+            message = '✨ جاري التحقق من الكرت فئة 500 ريال';
+          } else if (prefix === '17') {
+            isValidCard = true;
+            message = '🎁 جاري التحقق من الكرت فئة 1700 ريال';
+          } else if (prefix === '23') {
+            isValidCard = true;
+            message = '🎈 جاري التحقق من الكرت فئة 2300 ريال';
+          } else if (prefix === '25') {
+            isValidCard = true;
+            message = '🎊 جاري التحقق من الكرت فئة 250 ريال';
+          } else if (prefix === '66') {
+            isValidCard = true;
+            message = '🎉 جاري التحقق من الباقة 1000 ريال';
+          } else if (prefix === '12') {
+            const thirdDigit = username.substring(2, 3);
+            if (thirdDigit === '5') {
+              isValidCard = true;
+              message = '✨ جاري التحقق من الكرت فئة 1250 ريال';
+            } else {
+              isValidCard = false;
+              message = '🎈 جاري التحقق من الكرت ...';
+            }
+          } else {
+            isValidCard = false;
+            message = '🎉 جاري التحقق من الكرت ...';
+          }
+
+          tempNotification.style.display = 'block';
+          tempNotification.style.animation = 'slideDown 0.3s ease';
+          tempNotification.textContent = message;
+
+          if (notificationTimeout) {
+            clearTimeout(notificationTimeout);
+          }
+
+          notificationTimeout = setTimeout(function() {
+            tempNotification.style.transition = 'opacity 0.3s ease';
+            tempNotification.style.opacity = '0';
+
+            setTimeout(function() {
+              tempNotification.style.display = 'none';
+              tempNotification.style.opacity = '1';
+
+              if (isValidCard) {
+                loginForm.submit();
+              } else {
+                if (errorBackdrop) {
+                  errorBackdrop.style.display = 'flex';
+                }
+              }
+            }, 300);
+          }, 2000);
+        }
+      });
+
+      unameInput.addEventListener("keydown", (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+        }
+      });
+    });
+
+    function rememberUser() {
+      const usernameField = document.getElementById("uname");
+      if (usernameField) {
+        const username = usernameField.value.trim();
+        localStorage.setItem("saved_username", username);
+      }
+      return true;
+    }
+  </script>
+</body>
+
+</html>
